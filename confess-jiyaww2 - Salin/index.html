@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Jiyaww 💖</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(120deg,#ffd6e8,#fff);
+  overflow: hidden;
+}
+
+.slide {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.6s ease;
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 0;
+  padding: 40px;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+button {
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff5fa2;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.box {
+  width:90px;
+  height:90px;
+  background: linear-gradient(135deg,#ff9acb,#ff5fa2);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:15px;
+  border-radius:20px;
+  font-size:35px;
+  cursor:pointer;
+  transition: 0.3s;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.box:hover {
+  transform: scale(1.1) rotate(3deg);
+  background: linear-gradient(135deg,#ffc1dd,#ff7ab8);
+}
+
+.heart {
+  position:absolute;
+  font-size:40px;
+  cursor:pointer;
+  animation: float 2.5s infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-60px); }
+}
+
+.gallery {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 20px;
+}
+
+.gallery img {
+  width: 250px;
+  border-radius: 20px;
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="s1">
+  <h1>🎁 Hai Jiyaww 🎁</h1>
+  <p>Ada kejutan spesial dari Rio buat kamu 😳</p>
+  <button onclick="playMusic(); next(2)">Buka Kejutan 💝</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s2">
+  <h1>🎂 Happy Birthday Jiyaww 🎂</h1>
+  <p>
+Hari ini spesial banget, karena hari ini adalah hari lahir seseorang yang tanpa sadar sudah jadi bagian penting dalam hari-hari aku 🤍  
+Semoga di umur baru ini, kamu selalu diberi kesehatan, kebahagiaan, rezeki yang lancar, dan semua mimpi kamu satu per satu bisa tercapai ✨  
+<br><br>
+Terima kasih ya sudah jadi pribadi yang selalu bikin suasana jadi lebih hidup. Cara kamu cerita, ketawa, dan jadi diri kamu sendiri itu hal kecil yang ternyata punya dampak besar buat orang lain, termasuk aku 😊  
+<br><br>
+Tetap jadi Jiyaww yang ceria, baik hati, dan penuh semangat 💫
+  </p>
+
+  <button onclick="next(3)">Lanjut ke Game 🎮</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="s3">
+  <h2>🎮 Mini Game 1</h2>
+  <p>Coba klik kotak yang benar 😆</p>
+  <div class="box" onclick="wrong(this)">😈</div>
+  <div class="box" onclick="wrong(this)">💣</div>
+  <div class="box" onclick="next(4)">💖</div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="s4">
+  <h2>❤️ Mini Game 2</h2>
+  <p>Kejar dan klik hati ini 💕</p>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" id="s5">
+  <h1>💌 Untuk Jiyaww</h1>
+  <p id="confessText"></p>
+
+<textarea id="confessSource" style="display:none;">
+jiyaww, aku gajago buat confess secara langsung, lebih tepatnya aku takut kalo secara langsung jadinya aku milih buat lewat jalur ini aja hehe, i have crush on you jii😅😅, makasih yah udah mau ngobrol sama aku, cerita sama aku ketika malam hari, dan hal lainnya. Aku suka banget kalo kamu ada apa apa cerita sama aku sekalipun itu mau jam berapapun, tapi aku juga tau kalo kita itu cuma sebatas temen kuliah aja hehe🙏🏻🙏🏻. Terimakasih sudah menjadi sosok penyemangat aku buat kuliah selama ini. Mungkin kamu udah tau kalo aku suka kamu dari lama, but maaf ya baru confess sekarang hehe, dan terakhir, maaf yah kalo karena pesan ini buat kita jadi canggung, semoga kita dikelas aman tenteram dan ngobrol seperti biasanya😄😄.
+</textarea>
+
+  <div class="gallery">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+    <img src="foto4.jpg">
+    <img src="foto5.jpg">
+    <img src="foto6.jpg">
+  </div>
+</div>
+
+<!-- SCRIPT HARUS DI LUAR DIV -->
+<script>
+function typeConfess(){
+  const source = document.getElementById("confessSource");
+  const target = document.getElementById("confessText");
+
+  if(!source || !target) return;
+
+  const text = source.value.trim();
+  target.innerHTML = "";
+  let i = 0;
+
+  const typing = setInterval(()=>{
+    target.innerHTML += text.charAt(i);
+    i++;
+    if(i >= text.length){
+      clearInterval(typing);
+    }
+  },40);
+}
+function wrong(el){
+  el.style.transform = "rotate(15deg)";
+  setTimeout(()=> el.style.transform = "rotate(-15deg)",150);
+  setTimeout(()=> el.style.transform = "scale(1)",300);
+  alert("HAHA SALAH 😝 coba lagi!");
+}
+
+function playMusic(){
+  document.getElementById("bgm").play();
+}
+
+function next(n){
+  document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+
+  if(n==4){
+    spawnHeart();
+  }
+
+  if(n==5){
+    setTimeout(typeConfess,300); // kasih delay dikit biar DOM siap
+  }
+}
+function spawnHeart(){
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  document.body.appendChild(heart);
+  moveHeart(heart);
+
+  let mover = setInterval(()=>{
+    moveHeart(heart);
+  },1200);
+
+  heart.onclick = ()=>{
+    clearInterval(mover);
+    heart.remove();
+    next(5);
+  }
+}
+
+function moveHeart(el){
+  el.style.left = Math.random()*85 + "%";
+  el.style.top  = Math.random()*75 + "%";
+}
+</script>
+
+</body>
+</html>
